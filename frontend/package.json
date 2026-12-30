@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "build": "npm run prepare-assets && vite build",
+    "build": "npm run prepare-assets && vite build && node scripts/build-seo-pages.mjs",
     "dev": "npm run prepare-assets && vite",
     "preview": "vite preview --host 0.0.0.0",
     "prepare-assets": "node scripts/prepare-assets.mjs"

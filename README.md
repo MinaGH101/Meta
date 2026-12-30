@@ -2,6 +2,12 @@
 
 This repository contains the existing React/Vite website, a focused FastAPI API, PostgreSQL, and a server-rendered SQLAdmin management dashboard.
 
+## Search indexing after deployment
+
+The production frontend serves Persian titles and descriptions, a sitemap at `https://metaholding.co/sitemap.xml`, and a robots file at `https://metaholding.co/robots.txt`. Public pages are indexable; account pages send a `noindex` response header.
+
+Deploy the updated frontend with the production Compose setup. Then check that the public homepage and section pages return HTTP 200 without an `X-Robots-Tag: noindex` header, and that the sitemap and robots URLs are reachable. In Google Search Console, verify the `metaholding.co` property, submit `https://metaholding.co/sitemap.xml`, and use URL Inspection to request indexing of the homepage. Google decides when and whether to index and rank pages; these steps remove the site's previous explicit indexing block.
+
 ## Run in development
 
 From the project root:
